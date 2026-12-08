@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Денис</title>
+<meta name="description" content="Денис. Играю в Аризону РП.">
+<style>
+  :root {
+    --bg: #15111d;
+    --panel: #1e1829;
+    --line: #342b47;
+    --text: #ece6f5;
+    --muted: #a99fbd;
+    --gold: #f2b84b;
+    --loss: #e5566b;
+    --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 22px 72px;
+  }
+
+  a { color: var(--gold); }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* Hero */
+  .hero h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(76px, 22vw, 152px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  .hero .lead {
+    margin: 12px 0 0;
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  /* Balance: the one memorable element */
+  .balance {
+    margin-top: 36px;
+    padding: 22px 22px 20px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-left: 6px solid var(--gold);
+    border-radius: 6px;
+  }
+
+  .balance .caption {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .balance .amount {
+    margin: 4px 0 0;
+    font-family: var(--display);
+    font-size: clamp(40px, 12vw, 72px);
+    line-height: 1.1;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+
+  .balance .amount.is-empty { color: var(--loss); }
+
+  .balance .verdict {
+    margin: 4px 0 0;
+    min-height: 1.6em;
+    color: var(--text);
+  }
+
+  .balance button {
+    margin-top: 14px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--gold);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .balance button:hover { background: #ffd078; }
+  .balance button:disabled { opacity: 0.5; cursor: default; }
+
+  /* Sections */
+  section { margin-top: 56px; }
+
+  h2 {
+    margin: 0 0 14px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 0.01em;
+  }
+
+  .about p {
+    margin: 0 0 14px;
+    max-width: 60ch;
+  }
+
+  /* Skills as a ledger: bar length carries the value */
+  .skills ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills li {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .skills li:last-child { border-bottom: 1px solid var(--line); }
+
+  .skill-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+  }
+
+  .skill-head .score { font-variant-numeric: tabular-nums; }
+
+  .bar {
+    height: 12px;
+    margin-top: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar > span {
+    display: block;
+    height: 100%;
+  }
+
+  .bar .full { width: 100%; background: var(--gold); }
+  .bar .none { width: 0; }
+
+  /* Contact */
+  .contact p { margin: 0 0 8px; }
+  .contact .note { color: var(--muted); font-size: 0.95rem; }
+
+  footer {
+    margin-top: 64px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    main { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Денис</h1>
+    <p class="lead">Играю в Аризону РП.</p>
+
+    <div class="balance">
+      <p class="caption">Баланс на руках</p>
+      <p class="amount" id="amount" aria-live="off">$ 12 450 000</p>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <button type="button" id="again">Слить ещё раз</button>
+    </div>
+  </header>
+
+  <section class="about">
+    <h2>Обо мне</h2>
+    <p>Меня зовут Денис. Я играю в Аризону РП и провожу там много времени.</p>
+    <p>Главное, что у меня получается лучше всего, это не окупаться и сливать бабки. Деньги в игре у меня долго не живут.</p>
+  </section>
+
+  <section class="skills">
+    <h2>Навыки</h2>
+    <ul>
+      <li>
+        <div class="skill-head"><span>Сливать бабки</span><span class="score">10 из 10</span></div>
+        <div class="bar" role="img" aria-label="10 из 10"><span class="full"></span></div>
+      </li>
+      <li>
+        <div class="skill-head"><span>Окупаться</span><span class="score">0 из 10</span></div>
+        <div class="bar" role="img" aria-label="0 из 10"><span class="none"></span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contact">
+    <h2>Связаться</h2>
+    <p>Telegram: <a href="https://t.me/ТВОЙ_НИК">@ТВОЙ_НИК</a></p>
+    <p class="note">Если хочешь вместе поиграть или просто написать, пиши.</p>
+  </section>
+
+  <footer>Денис, 2026</footer>
+
+</main>
+
+<script>
+  (function () {
+    var START = 12450000;
+    var DURATION = 2800;
+
+    var amountEl = document.getElementById("amount");
+    var verdictEl = document.getElementById("verdict");
+    var button = document.getElementById("again");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function format(n) {
+      return "$ " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function finish() {
+      amountEl.textContent = format(0);
+      amountEl.classList.add("is-empty");
+      verdictEl.textContent = "Баланс обнулён. Всё по плану.";
+      button.disabled = false;
+    }
+
+    function drain() {
+      button.disabled = true;
+      verdictEl.textContent = "";
+      amountEl.classList.remove("is-empty");
+
+      if (reduceMotion) { finish(); return; }
+
+      var t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / DURATION, 1);
+        var eased = p * p; // слив ускоряется
+        amountEl.textContent = format(START * (1 - eased));
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          finish();
+        }
+      }
+      amountEl.textContent = format(START);
+      setTimeout(function () { requestAnimationFrame(step); }, 700);
+    }
+
+    button.addEventListener("click", drain);
+    drain();
+  })();
+</script>
+</body>
+</html>
